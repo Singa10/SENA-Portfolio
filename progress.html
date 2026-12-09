@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track a Progress · SENA Group 56</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#123524;--green:#2f6b3f;--lime:#c6f24e;--mint:#f1f8e8;--bg:#f7faf2;--surface:#fff;--text:#1b1f1a;--muted:#55604f;--line:#d9e5cc;--hd:'Poppins',system-ui,sans-serif;--bd:'Open Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mint:#16291c;--bg:#0d1a12;--surface:#13251a;--text:#e8f0e6;--muted:#a3b3a0;--line:#25402e;--green:#8fd18f}}
+:root[data-theme="dark"]{--mint:#16291c;--bg:#0d1a12;--surface:#13251a;--text:#e8f0e6;--muted:#a3b3a0;--line:#25402e;--green:#8fd18f}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--forest);z-index:10}
+h1,h2,h3{font-family:var(--hd);line-height:1.2;margin:0 0 .6em}
+h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--green)}
+h3{font-size:1.15rem}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--forest);color:#fff}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.logo{font:700 1.1rem var(--hd);white-space:nowrap;text-decoration:none;color:#fff}.logo span{color:var(--lime)}
+.sp{flex:1}
+.back{color:#dfeedd;text-decoration:none;font-size:.88rem;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.back:hover{background:rgba(255,255,255,.12)}
+.tg{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;font:600 .8rem var(--hd);white-space:nowrap}
+.tg:hover{background:rgba(255,255,255,.12)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto}
+.hero{background:var(--forest);color:#fff;padding:56px 20px 72px;border-radius:0 0 36px 36px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);max-width:760px;margin-bottom:.4em}
+.hero p{max-width:620px;color:#cfe3cc;font-size:1.05rem;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-36px;padding:0 20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.stat b{display:block;font:700 1.6rem var(--hd);color:var(--green)}
+.stat span{color:var(--muted);font-size:.88rem}
+main{padding:44px 20px 64px}
+.filter{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.filter label{font-weight:600}
+select{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.entry{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--lime);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.entry .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.entry .wk{font:600 .85rem var(--hd);color:var(--muted)}
+.entry h3{margin-bottom:.2em}
+.entry small{color:var(--muted)}
+.entry dl{margin:14px 0 0;display:grid;grid-template-columns:140px 1fr;gap:8px 14px}
+.entry dt{font-weight:600;color:var(--green)}
+.entry dd{margin:0;white-space:pre-line}
+.entry img{display:block;max-width:100%;max-height:420px;border-radius:12px;margin-top:16px;border:1px solid var(--line)}
+@media(max-width:560px){.entry dl{grid-template-columns:1fr;gap:2px}.entry dd{margin-bottom:10px}}
+.tag{display:inline-block;font:600 .75rem var(--hd);padding:3px 11px;border-radius:99px}
+.tag.ok{background:var(--lime);color:#123524}
+.tag.done{background:#2f6b3f;color:#fff}
+.tag.late{background:#f5c542;color:#3a2c00}
+.tag.block{background:#d64545;color:#fff}
+.note{background:var(--mint);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+footer{background:var(--forest);color:#b9d1b5;text-align:center;padding:28px 20px;font-size:.88rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="index.html">SENA<span>.</span></a>
+<div class="sp"></div>
+<a class="back" href="index.html">Back to portfolio</a>
+<button class="tg" id="tg" type="button" aria-label="Switch light or dark theme">Dark</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Track our progress</h1>
+<p>A weekly record of what Group 56 did, found, got wrong and plans next while building SENA. Newest update first.</p>
+</div></div>
+
+<div class="wrap stats" id="stats"></div>
+
+<main><div class="wrap">
+<div class="filter" id="filter" hidden><label for="wk">Show</label><select id="wk"></select></div>
+<div id="list"><div class="note">Loading updates…</div></div>
+</div></main>
+
+<footer>SENA · Group 56 · IETP4115 · Addis Ababa Science and Technology University</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUS={'On track':'ok','Completed':'done','Delayed':'late','Blocked':'block'};
+let posts=[];
+
+function fmt(d){return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+
+function card(p){
+  const rows=[['What we did',p.did],['What we found',p.found],['What went wrong',p.wrong],['Next steps',p.next]]
+    .filter(r=>r[1]&&r[1].trim()).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+  const img=p.photo_url&&/^https:\/\//.test(p.photo_url)
+    ?`<a href="${esc(p.photo_url)}" target="_blank" rel="noopener"><img src="${esc(p.photo_url)}" alt="Photo for ${esc(p.title)}" loading="lazy"></a>`:'';
+  return `<article class="entry"><div class="top"><span class="tag ${STATUS[p.status]||'ok'}">${esc(p.status)}</span><span class="wk">Week ${esc(p.week_number)}</span></div>
+  <h3>${esc(p.title)}</h3><small>${fmt(p.created_at)}${p.author?' · '+esc(p.author):''}</small><dl>${rows}</dl>${img}</article>`;
+}
+
+function render(){
+  const w=$('wk').value;
+  const shown=w==='all'?posts:posts.filter(p=>String(p.week_number)===w);
+  $('list').innerHTML=shown.length?shown.map(card).join(''):'<div class="note">No updates for this week.</div>';
+}
+
+function stats(){
+  const latest=posts[0];
+  $('stats').innerHTML=`<div class="stat"><b>${posts.length}</b><span>Updates posted</span></div>
+  <div class="stat"><b>Week ${esc(latest.week_number)}</b><span>Latest week</span></div>
+  <div class="stat"><b>${fmt(latest.created_at)}</b><span>Last updated</span></div>
+  <div class="stat"><b>${esc(latest.status)}</b><span>Current status</span></div>`;
+}
+
+async function init(){
+  const c=window.SENA_CONFIG||{};
+  if(!c.SUPABASE_URL||c.SUPABASE_URL.startsWith('PASTE')){
+    $('list').innerHTML='<div class="note">Progress feed is not connected yet. Add the Supabase keys in config.js.</div>';return;
+  }
+  try{
+    const sb=supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
+    const {data,error}=await sb.from('progress_posts').select('*')
+      .order('week_number',{ascending:false}).order('created_at',{ascending:false});
+    if(error)throw error;
+    posts=data||[];
+    if(!posts.length){$('list').innerHTML='<div class="note">No updates yet. The first weekly update will appear here.</div>';return}
+    const weeks=[...new Set(posts.map(p=>p.week_number))];
+    $('wk').innerHTML='<option value="all">All weeks</option>'+weeks.map(n=>`<option value="${esc(n)}">Week ${esc(n)}</option>`).join('');
+    $('wk').addEventListener('change',render);
+    $('filter').hidden=false;
+    stats();render();
+  }catch(e){
+    $('list').innerHTML='<div class="note">Could not load updates. Please refresh the page in a moment.</div>';
+  }
+}
+init();
+
+/* Light / dark toggle (shared with the main page) */
+const root=document.documentElement,tg=$('tg');
+function isDark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function label(){tg.textContent=isDark()?'Light':'Dark'}
+try{const s=localStorage.getItem('sena-theme');if(s)root.dataset.theme=s}catch(e){}
+label();
+tg.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('sena-theme',t)}catch(e){}label()});
+</script>
+</body>
+</html>

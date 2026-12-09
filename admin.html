@@ -141,8 +141,10 @@ async function init(){
 
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});
-  if(error)say('Sign in failed: check your email and password.',false,'loginMsg');
+  try{
+    const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});
+    if(error)say('Sign in failed: '+error.message,false,'loginMsg');
+  }catch(err){say('Sign in failed: '+(err.message||err),false,'loginMsg')}
 });
 $('out').addEventListener('click',()=>sb.auth.signOut());
 
