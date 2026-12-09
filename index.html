@@ -28,6 +28,8 @@ nav a{color:#dfeedd;text-decoration:none;font-size:.88rem;padding:6px 12px;borde
 nav a{transition:background .2s,color .2s}
 nav a:hover{background:rgba(255,255,255,.12)}
 nav a.active{background:var(--lime);color:#123524;font-weight:600}
+.trk{background:var(--lime);color:#123524;font:600 .8rem var(--hd);padding:7px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.trk:hover{filter:brightness(.95)}
 .tg{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;font:600 .8rem var(--hd);white-space:nowrap}
 .tg:hover{background:rgba(255,255,255,.12)}
 .hero{background:var(--forest);color:#fff;padding:72px 20px 88px;border-radius:0 0 36px 36px}
@@ -35,6 +37,7 @@ nav a.active{background:var(--lime);color:#123524;font-weight:600}
 .hero h1{font-size:clamp(2.2rem,6vw,4rem);max-width:760px}.hero h1 em{font-style:normal;color:var(--lime)}
 .hero p{max-width:600px;color:#cfe3cc;font-size:1.1rem}
 .btn{display:inline-block;background:var(--lime);color:#123524;font:600 .95rem var(--hd);padding:12px 24px;border-radius:99px;text-decoration:none;margin-top:14px}
+.btn.alt{background:transparent;color:#fff;border:1px solid var(--lime);margin-left:8px}
 .banner{margin-top:32px;display:inline-block;border:1px solid rgba(198,242,78,.5);border-radius:14px;padding:10px 16px;font-size:.9rem;color:#e6f5d4}
 section{padding:56px 20px;background:var(--surface)}
 section:nth-of-type(even){background:var(--mint)}
@@ -54,19 +57,18 @@ td.on{background:var(--lime);text-align:center}.gantt td+td{text-align:center}
 .entry{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--lime);border-radius:16px;padding:20px 22px;margin-bottom:16px}
 .entry small{color:var(--muted)}.entry dl{margin:12px 0 0;display:grid;grid-template-columns:130px 1fr;gap:6px 14px}
 .entry dt{font-weight:600;color:var(--green)}.entry dd{margin:0}
-@media(max-width:560px){.entry dl{grid-template-columns:1fr}}
+@media(max-width:560px){.entry dl{grid-template-columns:1fr}.trk{padding:7px 10px}}
 footer{background:var(--forest);color:#b9d1b5;text-align:center;padding:28px 20px;font-size:.88rem}
 </style>
 </head>
 <body>
 <header><div class="bar"><div class="logo">SENA<span>.</span></div>
-<nav><a href="#home">Home</a><a href="#project">The Project</a><a href="#design">Design</a><a href="#planning">Planning</a><a href="#research">Research</a><a href="#log">Project Log</a><a href="#team">Team</a><a href="#docs">Documents</a></nav><button class="tg" id="tg" type="button" aria-label="Switch light or dark theme">Dark</button></div></header>
+<nav><a href="#home">Home</a><a href="#project">The Project</a><a href="#design">Design</a><a href="#planning">Planning</a><a href="#research">Research</a><a href="#log">Project Log</a><a href="#team">Team</a><a href="#docs">Documents</a></nav><a class="trk" href="progress.html">Track a Progress</a><button class="tg" id="tg" type="button" aria-label="Switch light or dark theme">Dark</button></div></header>
 
 <div class="hero" id="home"><div class="wrap">
 <h1>Smart Essentials. <em>Nearby.</em> Accessible.</h1>
 <p>Free, private, donation-supported dispensing of sanitary pads and condoms, designed and built by Group 56 at Addis Ababa Science and Technology University.</p>
-<a class="btn" href="#docs">Read the Proposal</a><br>
-
+<a class="btn" href="#docs">Read the Proposal</a><a class="btn alt" href="progress.html">Track a Progress</a><br>
 </div></div>
 
 <div style="padding:0 20px"><div class="wrap cards">
@@ -99,9 +101,10 @@ footer{background:var(--forest);color:#b9d1b5;text-align:center;padding:28px 20p
 <tr><td>IR obstacle sensor</td><td>Confirms the product reached the tray</td></tr>
 <tr><td>LCD display</td><td>Instructions, donation message, lockout message</td></tr>
 <tr><td>Donation slot, chute, locked box</td><td>Collects donations so users cannot retrieve them</td></tr>
-<tr><td>Power supply</td><td>Regulated supply for the Arduino, LCD and servos</td></tr></table></div>
+<tr><td>Power supply</td><td>Regulated supply for the Arduino, LCD and servos</td></tr>
+<tr><td>Mobile application</td><td>Being developed by the software team; its workflow is designed alongside the controller code</td></tr></table></div>
 <div class="grid" style="margin-top:20px">
-<div class="box"><h3>Software</h3><p>A simple state machine: Standby → Dispensing → Donation prompt → Lockout → Standby. The lockout uses the Arduino <code>millis()</code> timer instead of a blocking delay, so the LCD and buttons stay under control.</p></div>
+<div class="box"><h3>Software</h3><p>A simple state machine: Standby → Dispensing → Donation prompt → Lockout → Standby. The lockout uses the Arduino <code>millis()</code> timer instead of a blocking delay, so the LCD and buttons stay under control. In parallel, the software team is developing the mobile application workflow.</p></div>
 <div class="box"><h3>Power</h3><p>The prototype runs on a regulated mains supply, with servo current kept from disturbing the microcontroller. Solar with a rechargeable battery is only a possible future improvement.</p></div>
 <div class="box"><h3>Mechanical and security</h3><p>Two product compartments, a delivery tray, and a donation slot connected to a one-way chute into a fixed, lockable box. Final dimensions and materials will be set in the design stage.</p></div>
 <div class="box"><h3>Testing plan</h3><p>Buttons, servos, sensor and LCD are tested separately, then the integrated machine: correct selection, one item per request, sensor confirmation, LCD messages, a two-minute lockout, return to standby, and donations that cannot be retrieved. Failures and fixes will be recorded honestly.</p></div>
@@ -127,7 +130,7 @@ footer{background:var(--forest);color:#b9d1b5;text-align:center;padding:28px 20p
 
 <section id="research"><div class="wrap">
 <h2>Research and Data</h2>
-<p><span class="tag">In progress</span> A preliminary survey is under way. We are not claiming any statistics yet.</p>
+<p><span class="tag">In progress</span> Early research and surveys at different locations helped us compare our shortlisted ideas in Week 2, and a preliminary survey for SENA is under way. We are not claiming any statistics yet.</p>
 <div class="grid">
 <div class="box"><h3>What we’re finding out</h3><ul><li>How often people need these products urgently and where they get them now</li><li>Whether they would use a free machine, and whether they would donate</li><li>Preferred placement and privacy expectations</li><li>Typical product sizes and restocking needs</li></ul></div>
 <div class="box"><h3>Methods</h3><ul><li>A short anonymous questionnaire with no personal identification</li><li>Site visits to candidate campus locations</li><li>A review of existing vending machines and literature</li></ul><p>Participation is voluntary, and results will be shown only in aggregate.</p></div>
@@ -137,20 +140,20 @@ footer{background:var(--forest);color:#b9d1b5;text-align:center;padding:28px 20p
 
 <section id="log"><div class="wrap">
 <h2>Project Log</h2>
-<p>Newest entries first. Each entry records what we did, found, got wrong, and plan next.</p>
+<p>Newest entries first. Each entry records what we did, found, got wrong, and plan next. Weeks 1 to 4 are summarised here; for the full weekly record, see <a href="progress.html"><b>Track a Progress</b></a>.</p>
 <div id="entries"></div>
 </div></section>
 
 <section id="team"><div class="wrap">
 <h2>Team and Reflections</h2>
 <div class="tbl"><table><tr><th>Member</th><th>Department</th><th>Focus</th></tr>
-<tr><td>Singitan Niguse</td><td>Software Engineering</td><td>Controller code, UI logic, integration</td></tr>
+<tr><td>Singitan Niguse</td><td>Software Engineering</td><td>Controller code, mobile app, integration</td></tr>
 <tr><td>Firaol Mengistu</td><td>Civil Engineering</td><td>Structure, weather protection, cost estimate</td></tr>
 <tr><td>Embakom Goba</td><td>Electrical and Computer Eng.</td><td>Power system, wiring, safety</td></tr>
 <tr><td>Feven Kassahun</td><td>Electromechanical Eng.</td><td>Motor selection, dispenser control</td></tr>
 <tr><td>Yadeel Bezuayehu</td><td>Electrical and Computer Eng.</td><td>Circuit, sensors, electronics testing</td></tr>
-<tr><td>Muhammed Ali</td><td>Software Engineering</td><td>Screens, software testing</td></tr>
-<tr><td>Kirubel Wubshet</td><td>Architecture</td><td>Enclosure, privacy design, 3D model</td></tr>
+<tr><td>Muhammed Ali</td><td>Software Engineering</td><td>Mobile app screens, software testing</td></tr>
+<tr><td>Kirubel Wubshet</td><td>Architecture</td><td>Structural design, enclosure, privacy design, 3D model</td></tr>
 <tr><td>Abdulkeni Seid</td><td>Mining Engineering</td><td>Site study, materials, budget</td></tr>
 <tr><td>Samuel Abraham</td><td>Mechanical Engineering</td><td>Frame, drawings, fabrication</td></tr></table></div>
 <div class="box" style="margin-top:20px"><h3>Reflection prompts</h3><p>Each member writes a short reflection at every milestone:</p><ol><li>What did I work on this period?</li><li>What went wrong, and how did I fix it?</li><li>What did I learn from another discipline in the team?</li><li>What will I do differently next time?</li></ol></div>
@@ -170,19 +173,31 @@ footer{background:var(--forest);color:#b9d1b5;text-align:center;padding:28px 20p
 <script>
 /* ADD NEW PROJECT LOG ENTRIES HERE (newest at the top) */
 const LOG=[
-{title:"Survey design",date:"Week 2 · November 2026",author:"All members",
- did:"Drafted the anonymous survey questionnaire and the site visit checklist.",
- found:"Questions must avoid collecting names or ID numbers to protect privacy.",
- wrong:"Nothing yet; the survey has not been run.",
- next:"Ask our advisor about ethical handling, then run the survey on campus."},
-{title:"Proposal submitted",date:"Week 1 · November 2026",author:"All members",
- did:"Defined the problem, objectives, system components, schedule and task split.",
- found:"A free, private machine with an optional donation slot fills a gap left by pay-only vending.",
- wrong:"Some task descriptions mentioned features outside the proposal’s scope, so we are aligning them.",
- next:"Collect survey data and begin concept design."}
+{title:"Design simulation, testing and material preparation",date:"Week 4",author:"All members",
+ did:"Worked on refining the design through simulation and testing. The aim was to evaluate how the system operates, find possible design issues and make improvements. We also planned to visit suppliers and buy the materials needed for the prototype.",
+ found:"",
+ wrong:"",
+ next:"Visit suppliers, buy the materials and start building the prototype."},
+{title:"Methodology and initial design",date:"Week 3",author:"All members",
+ did:"The architecture student prepared the initial structural design. The software team developed the mobile application workflow. The mechanical and mechatronics members identified the internal and external components, their functions and how they operate. We also wrote a technical document describing the proposed design.",
+ found:"Our advisor reviewed the proposal and returned it with comments and required modifications.",
+ wrong:"",
+ next:"Apply the advisor’s comments to the proposal, then refine the design through simulation and testing."},
+{title:"Advisor consultation and project selection",date:"Week 2",author:"All members",
+ did:"Presented five project ideas to our advisor, who chose two for further investigation. We ran research and surveys at different locations to compare the two on cost, economic feasibility, practical value and likely impact. After discussion and a group vote, we selected SENA and prepared the initial project proposal.",
+ found:"The advisor narrowed five ideas down to two, and the feasibility research and group vote settled on SENA.",
+ wrong:"",
+ next:"Develop the system design and methodology, and submit the proposal for advisor review."},
+{title:"Team formation and idea generation",date:"Week 1",author:"All members",
+ did:"Met for the first time and introduced ourselves. We come from different departments and did not know each other, so we spent the week getting familiar with one another and discussing real-world problems that engineering could help solve. Every member contributed ideas.",
+ found:"The discussion produced several promising project concepts worth looking at more closely.",
+ wrong:"",
+ next:"Present the shortlisted ideas to our advisor."}
 ];
 const box=document.getElementById('entries');
-try{box.innerHTML=LOG.map(e=>`<article class="entry"><h3>${e.title}</h3><small>${e.date} · ${e.author}</small><dl><dt>What we did</dt><dd>${e.did}</dd><dt>What we found</dt><dd>${e.found}</dd><dt>What went wrong</dt><dd>${e.wrong}</dd><dt>Next steps</dt><dd>${e.next}</dd></dl></article>`).join('')}catch(err){box.textContent='Log unavailable.'}
+try{box.innerHTML=LOG.map(e=>{
+ const rows=[['What we did',e.did],['What we found',e.found],['What went wrong',e.wrong],['Next steps',e.next]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+ return `<article class="entry"><h3>${e.title}</h3><small>${e.date} · ${e.author}</small><dl>${rows}</dl></article>`}).join('')}catch(err){box.textContent='Log unavailable.'}
 
 /* Scroll spy: highlights the menu item for the section you are in */
 const nav=document.querySelector('nav'),links=[...nav.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));

@@ -156,7 +156,7 @@ async function load(){
   if(!editing)$('week').value=posts.length?Math.max(...posts.map(p=>p.week_number))+1:1;
   $('posts').innerHTML=posts.length?posts.map(p=>`<div class="post"><div><b>Week ${esc(p.week_number)}: ${esc(p.title)}</b><span>${esc(p.status)} · ${new Date(p.created_at).toLocaleDateString('en-GB')}</span></div>
   <div><button class="btn ghost sm" data-edit="${p.id}" type="button">Edit</button> <button class="btn danger sm" data-del="${p.id}" type="button">Delete</button></div></div>`).join('')
-  :'<p class="hint" style="margin:0">Nothing posted yet. Your first update will show up here.</p>';
+  :'<p class="hint" style="margin:0"></p>';
 }
 
 async function shrink(file){
