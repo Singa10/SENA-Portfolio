@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Post an update · SENA Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#123524;--green:#2f6b3f;--lime:#c6f24e;--mint:#f1f8e8;--bg:#f7faf2;--surface:#fff;--text:#1b1f1a;--muted:#55604f;--line:#d9e5cc;--hd:'Poppins',system-ui,sans-serif;--bd:'Open Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mint:#16291c;--bg:#0d1a12;--surface:#13251a;--text:#e8f0e6;--muted:#a3b3a0;--line:#25402e;--green:#8fd18f}}
+:root[data-theme="dark"]{--mint:#16291c;--bg:#0d1a12;--surface:#13251a;--text:#e8f0e6;--muted:#a3b3a0;--line:#25402e;--green:#8fd18f}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--forest);z-index:10}
+h1,h2,h3{font-family:var(--hd);line-height:1.2;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4vw,2.3rem)}
+h2{font-size:1.4rem;color:var(--green)}
+h3{font-size:1.05rem}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--forest);color:#fff}
+.bar{max-width:860px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.logo{font:700 1.1rem var(--hd);white-space:nowrap;text-decoration:none;color:#fff}.logo span{color:var(--lime)}
+.sp{flex:1}
+.back{color:#dfeedd;text-decoration:none;font-size:.88rem;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.back:hover{background:rgba(255,255,255,.12)}
+.tg{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;font:600 .8rem var(--hd);white-space:nowrap}
+.tg:hover{background:rgba(255,255,255,.12)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+main{max-width:860px;margin:auto;padding:36px 20px 64px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:24px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+textarea{min-height:92px;resize:vertical}
+input[type=file]{padding:8px}
+.row{display:grid;grid-template-columns:140px 1fr;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row,.row2{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--lime);color:#123524;font:600 .95rem var(--hd);padding:11px 22px;border-radius:99px;border:0;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:#d64545;color:#fff}
+.btn.sm{padding:6px 14px;font-size:.8rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.msg{margin:14px 0 0;padding:10px 14px;border-radius:12px;font-size:.92rem}
+.msg:empty{display:none}
+.okm{background:var(--mint);border:1px solid var(--lime)}
+.errm{background:#fde8e8;color:#8a1f1f;border:1px solid #f0b4b4}
+.post{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.post:last-child{border-bottom:0}
+.post b{display:block}
+.post span{color:var(--muted);font-size:.88rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.9rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="index.html">SENA<span>.</span></a>
+<div class="sp"></div>
+<a class="back" href="progress.html">View progress page</a>
+<button class="tg" id="tg" type="button" aria-label="Switch light or dark theme">Dark</button>
+</div></header>
+
+<main>
+<!-- Sign in -->
+<section id="login" class="box" hidden>
+<h1>Admin sign in</h1>
+<p class="hint">Only Group 56 admins can post updates.</p>
+<form id="loginForm">
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+<div class="actions"><button class="btn" type="submit">Sign in</button></div>
+<p class="msg" id="loginMsg" role="status"></p>
+</form>
+</section>
+
+<!-- Dashboard -->
+<div id="dash" hidden>
+<div class="top"><h1 id="formTitle">Post a weekly update</h1><button class="btn ghost sm" id="out" type="button">Sign out</button></div>
+
+<form id="postForm" class="box">
+<div class="row">
+<div><label for="week">Week</label><input id="week" type="number" min="1" required></div>
+<div><label for="title">Title</label><input id="title" type="text" maxlength="120" placeholder="Example: Servo motors tested" required></div>
+</div>
+<div class="row2">
+<div><label for="author">Posted by</label>
+<select id="author">
+<option>All members</option>
+<option>Singitan Niguse</option><option>Firaol Mengistu</option><option>Embakom Goba</option>
+<option>Feven Kassahun</option><option>Yadeel Bezuayehu</option><option>Muhammed Ali</option>
+<option>Kirubel Wubshet</option><option>Abdulkeni Seid</option><option>Samuel Abraham</option>
+</select></div>
+<div><label for="status">Status</label>
+<select id="status"><option>On track</option><option>Completed</option><option>Delayed</option><option>Blocked</option></select></div>
+</div>
+<label for="did">What we did</label><textarea id="did"></textarea>
+<label for="found">What we found</label><textarea id="found"></textarea>
+<label for="wrong">What went wrong</label><textarea id="wrong"></textarea>
+<label for="next">Next steps</label><textarea id="next"></textarea>
+<label for="photo">Photo <small>(optional, replaces the current one when editing)</small></label>
+<input id="photo" type="file" accept="image/*">
+<div class="actions">
+<button class="btn" id="save" type="submit">Publish update</button>
+<button class="btn ghost" id="cancel" type="button" hidden>Cancel editing</button>
+</div>
+<p class="msg" id="msg" role="status"></p>
+</form>
+
+<h2>Posted updates</h2>
+<div class="box" id="posts"></div>
+</div>
+
+<p class="msg errm" id="setup" hidden>Not connected yet. Add your Supabase keys in config.js.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sb=null,editing=null,posts=[];
+
+function say(t,ok,id){const m=$(id||'msg');m.textContent=t;m.className='msg '+(ok?'okm':'errm')}
+function showApp(session){$('login').hidden=!!session;$('dash').hidden=!session;if(session)load()}
+
+async function init(){
+  const c=window.SENA_CONFIG||{};
+  if(!c.SUPABASE_URL||c.SUPABASE_URL.startsWith('PASTE')){$('setup').hidden=false;return}
+  sb=supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
+  const {data}=await sb.auth.getSession();
+  showApp(data.session);
+  sb.auth.onAuthStateChange((_e,s)=>showApp(s));
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});
+  if(error)say('Sign in failed: check your email and password.',false,'loginMsg');
+});
+$('out').addEventListener('click',()=>sb.auth.signOut());
+
+async function load(){
+  const {data,error}=await sb.from('progress_posts').select('*')
+    .order('week_number',{ascending:false}).order('created_at',{ascending:false});
+  if(error){say('Could not load posts: '+error.message,false);return}
+  posts=data||[];
+  if(!editing)$('week').value=posts.length?Math.max(...posts.map(p=>p.week_number))+1:1;
+  $('posts').innerHTML=posts.length?posts.map(p=>`<div class="post"><div><b>Week ${esc(p.week_number)}: ${esc(p.title)}</b><span>${esc(p.status)} · ${new Date(p.created_at).toLocaleDateString('en-GB')}</span></div>
+  <div><button class="btn ghost sm" data-edit="${p.id}" type="button">Edit</button> <button class="btn danger sm" data-del="${p.id}" type="button">Delete</button></div></div>`).join('')
+  :'<p class="hint" style="margin:0">Nothing posted yet. Your first update will show up here.</p>';
+}
+
+async function shrink(file){
+  const bmp=await createImageBitmap(file);
+  const s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+}
+async function upload(file){
+  const blob=await shrink(file);
+  const path='week-'+$('week').value+'-'+Date.now()+'.jpg';
+  const {error}=await sb.storage.from('progress-photos').upload(path,blob,{contentType:'image/jpeg'});
+  if(error)throw error;
+  return sb.storage.from('progress-photos').getPublicUrl(path).data.publicUrl;
+}
+
+function reset(){
+  editing=null;$('postForm').reset();
+  $('formTitle').textContent='Post a weekly update';$('save').textContent='Publish update';$('cancel').hidden=true;
+}
+
+$('postForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=$('save');btn.disabled=true;
+  try{
+    let photo_url=editing?editing.photo_url:null;
+    const f=$('photo').files[0];
+    if(f)photo_url=await upload(f);
+    const row={week_number:+$('week').value,title:$('title').value.trim(),author:$('author').value,status:$('status').value,
+      did:$('did').value.trim(),found:$('found').value.trim(),wrong:$('wrong').value.trim(),next:$('next').value.trim(),photo_url};
+    const q=editing?sb.from('progress_posts').update(row).eq('id',editing.id):sb.from('progress_posts').insert(row);
+    const {error}=await q;
+    if(error)throw error;
+    const wasEdit=!!editing;
+    reset();await load();
+    say(wasEdit?'Changes saved.':'Update published. It is now on the progress page.',true);
+  }catch(err){say('Could not save: '+(err.message||err),false)}
+  finally{btn.disabled=false}
+});
+
+$('cancel').addEventListener('click',()=>{reset();load();say('',true)});
+
+$('posts').addEventListener('click',async e=>{
+  const ed=e.target.dataset.edit,del=e.target.dataset.del;
+  if(ed){
+    const p=posts.find(x=>String(x.id)===ed);if(!p)return;
+    editing=p;
+    $('week').value=p.week_number;$('title').value=p.title;$('author').value=p.author||'All members';$('status').value=p.status;
+    $('did').value=p.did||'';$('found').value=p.found||'';$('wrong').value=p.wrong||'';$('next').value=p.next||'';
+    $('formTitle').textContent='Edit update';$('save').textContent='Save changes';$('cancel').hidden=false;
+    $('postForm').scrollIntoView({behavior:'smooth'});
+  }
+  if(del&&confirm('Delete this update? This cannot be undone.')){
+    const {error}=await sb.from('progress_posts').delete().eq('id',del);
+    if(error)say('Could not delete: '+error.message,false);else{await load();say('Update deleted.',true)}
+  }
+});
+
+init();
+
+/* Light / dark toggle (shared with the main page) */
+const root=document.documentElement,tg=$('tg');
+function isDark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function label(){tg.textContent=isDark()?'Light':'Dark'}
+try{const s=localStorage.getItem('sena-theme');if(s)root.dataset.theme=s}catch(e){}
+label();
+tg.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('sena-theme',t)}catch(e){}label()});
+</script>
+</body>
+</html>
