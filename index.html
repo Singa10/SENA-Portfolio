@@ -57,13 +57,28 @@ td.on{background:var(--lime);text-align:center}.gantt td+td{text-align:center}
 .entry{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--lime);border-radius:16px;padding:20px 22px;margin-bottom:16px}
 .entry small{color:var(--muted)}.entry dl{margin:12px 0 0;display:grid;grid-template-columns:130px 1fr;gap:6px 14px}
 .entry dt{font-weight:600;color:var(--green)}.entry dd{margin:0}
-@media(max-width:560px){.entry dl{grid-template-columns:1fr}.trk{padding:7px 10px}}
+@media(max-width:560px){.entry dl{grid-template-columns:1fr}}
+.burger{display:none;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:12px;width:40px;height:36px;padding:0;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:none}
+.burger:hover{background:rgba(255,255,255,.12)}
+.burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:760px){
+ .bar{gap:8px;padding:10px 14px}
+ .burger{display:flex}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex:none;flex-direction:column;gap:2px;padding:10px 14px 16px;background:var(--forest);border-top:1px solid rgba(255,255,255,.15);border-radius:0 0 20px 20px;box-shadow:0 12px 24px rgba(0,0,0,.25);overflow:visible}
+ nav.open{display:flex}
+ nav a{padding:12px 14px;font-size:1rem;border-radius:12px}
+ .trk{margin-left:auto;font-size:.75rem;padding:7px 11px}
+ .tg{padding:6px 10px}
+}
 footer{background:var(--forest);color:#b9d1b5;text-align:center;padding:28px 20px;font-size:.88rem}
 </style>
 </head>
 <body>
 <header><div class="bar"><div class="logo">SENA<span>.</span></div>
-<nav><a href="#home">Home</a><a href="#project">The Project</a><a href="#design">Design</a><a href="#planning">Planning</a><a href="#research">Research</a><a href="#log">Project Log</a><a href="#team">Team</a><a href="#docs">Documents</a></nav><a class="trk" href="progress.html">Track a Progress</a><button class="tg" id="tg" type="button" aria-label="Switch light or dark theme">Dark</button></div></header>
+<nav id="menu"><a href="#home">Home</a><a href="#project">The Project</a><a href="#design">Design</a><a href="#planning">Planning</a><a href="#research">Research</a><a href="#log">Project Log</a><a href="#team">Team</a><a href="#docs">Documents</a></nav><a class="trk" href="progress.html">Track a Progress</a><button class="tg" id="tg" type="button" aria-label="Switch light or dark theme">Dark</button><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></header>
 
 <div class="hero" id="home"><div class="wrap">
 <h1>Smart Essentials. <em>Nearby.</em> Accessible.</h1>
@@ -155,7 +170,8 @@ footer{background:var(--forest);color:#b9d1b5;text-align:center;padding:28px 20p
 <tr><td>Muhammed Ali</td><td>Software Engineering</td><td>Mobile app screens, software testing</td></tr>
 <tr><td>Kirubel Wubshet</td><td>Architecture</td><td>Structural design, enclosure, privacy design, 3D model</td></tr>
 <tr><td>Abdulkeni Seid</td><td>Mining Engineering</td><td>Site study, materials, budget</td></tr>
-<tr><td>Samuel Abraham</td><td>Mechanical Engineering</td><td>Frame, drawings, fabrication</td></tr></table></div>
+<tr><td>Samuel Abraham</td><td>Mechanical Engineering</td><td>Frame, drawings, fabrication</td></tr>
+<tr><td>Tigst Kinfemichael</td><td>Software Engineering</td><td>—</td></tr></table></div>
 <div class="box" style="margin-top:20px"><h3>Reflection prompts</h3><p>Each member writes a short reflection at every milestone:</p><ol><li>What did I work on this period?</li><li>What went wrong, and how did I fix it?</li><li>What did I learn from another discipline in the team?</li><li>What will I do differently next time?</li></ol></div>
 </div></section>
 
@@ -207,9 +223,18 @@ function spy(){
  secs.forEach((s,k)=>{if(s.offsetTop<=y)i=k});
  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)i=secs.length-1;
  if(i!==cur){cur=i;links.forEach((a,k)=>a.classList.toggle('active',k===i));
-  const a=links[i];nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}
+  if(matchMedia('(min-width:761px)').matches){const a=links[i];nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}}
 }
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+
+/* Mobile burger menu */
+const burger=document.getElementById('burger');
+function setMenu(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')}
+burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!nav.classList.contains('open'))});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('resize',()=>{if(innerWidth>760)setMenu(false)});
 
 /* Light / dark toggle */
 const root=document.documentElement,tg=document.getElementById('tg');
